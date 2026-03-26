@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>查询历史 - 农业气象监控系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2d5a2c 0%, #1e3a1e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 30px;
+            top: 35px;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8edf2 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2d5a2c;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .history-table th {
+            background: #f5f7fa;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+            color: #333;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .history-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+            color: #666;
+        }
+
+        .history-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="/" class="back-btn">← 返回查询</a>
+            <h1>📊 查询历史记录</h1>
+            <p>最近20次天气查询记录</p>
+        </div>
+
+        <div class="content">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-label">总查询次数</div>
+                    <div class="stat-value">{{ stats.total_queries }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">最常查询城市</div>
+                    <div class="stat-value">{{ stats.most_searched_city }}</div>
+                    <div class="stat-label">查询 {{ stats.most_searched_count }} 次</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">历史记录条数</div>
+                    <div class="stat-value">{{ records|length }}</div>
+                </div>
+            </div>
+
+            {% if records %}
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>城市</th>
+                        <th>温度</th>
+                        <th>天气</th>
+                        <th>湿度</th>
+                        <th>风向</th>
+                        <th>风力</th>
+                        <th>查询时间</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td><strong>{{ record.city }}</strong></td>
+                        <td>{{ record.temperature }}°C</td>
+                        <td>{{ record.weather_text }}</td>
+                        <td>{{ record.humidity }}%</td>
+                        <td>{{ record.wind_dir }}</td>
+                        <td>{{ record.wind_scale }}级</td>
+                        <td>{{ record.query_time }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty">
+                🌤️ 暂无查询记录，快去查询天气吧！
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="footer">
+            数据来源：和风天气 API | 农业气象监控系统 v1.0
+        </div>
+    </div>
+</body>
+</html>
